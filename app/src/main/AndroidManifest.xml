@@ -7,6 +7,12 @@
          needed: the Photo Picker only gives the app the one photo you choose. -->
     <uses-permission android:name="android.permission.CAMERA" />
     <uses-feature android:name="android.hardware.camera.any" android:required="false" />
+    <!-- Asked when you tap "Share where I am now". Used once per tap, only while the
+         app is open: there is deliberately no background location permission. -->
+    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
+    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
+    <uses-feature android:name="android.hardware.location" android:required="false" />
+    <uses-feature android:name="android.hardware.location.gps" android:required="false" />
 
     <!--
       allowBackup=false + dataExtractionRules: nothing from this app (keys, cached

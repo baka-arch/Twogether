@@ -111,6 +111,10 @@ class PhotoCrypto(
         fun moodContextFor(firestorePath: String): ByteArray =
             "twogether/mood/v1/$firestorePath".toByteArray(Charsets.UTF_8)
 
+        /** And for a shared location. */
+        fun locationContextFor(firestorePath: String): ByteArray =
+            "twogether/location/v1/$firestorePath".toByteArray(Charsets.UTF_8)
+
         private fun parsePublic(json: String): KeysetHandle =
             TinkJsonProtoKeysetFormat.parseKeysetWithoutSecret(json)
     }

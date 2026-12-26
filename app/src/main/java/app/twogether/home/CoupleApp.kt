@@ -30,10 +30,13 @@ import app.twogether.pair.PairSession
 import app.twogether.mood.MoodCard
 import app.twogether.mood.MoodScreen
 import app.twogether.mood.MoodViewModel
+import app.twogether.place.PlaceCard
+import app.twogether.place.PlaceScreen
+import app.twogether.place.PlaceViewModel
 import app.twogether.send.SendScreen
 import app.twogether.ui.components.HeartBurst
 
-private enum class Screen { HOME, SEND, MEMORIES, MOOD, LAPTOP }
+private enum class Screen { HOME, SEND, MEMORIES, MOOD, PLACE, LAPTOP }
 
 /** The paired app: home, send, memories, and the full-screen viewer on top. */
 @Composable
@@ -58,7 +61,13 @@ fun CoupleApp(
     val laptopLinked by LaptopLink.linked(app).collectAsStateWithLifecycle()
     val moodState by moodVm.state.collectAsStateWithLifecycle()
 
-    // Listen for her photos and mood only while the app is on screen. In the
+    // And so do locations.
+    val placeVm: PlaceViewModel = viewModel(key = "place-$sessionKey-${session.hashCode()}") {
+        PlaceViewModel(app, session)
+    }
+    val placeState by placeVm.state.collectAsStateWithLifecycle()
+
+    // Listen for her photos, mood and location only while the app is on screen. In the
     // background the ping and the 15-minute sync take over; live connections
     // left open there drained the battery.
     LifecycleStartEffect(vm) {
@@ -68,6 +77,10 @@ fun CoupleApp(
     LifecycleStartEffect(moodVm) {
         moodVm.startSync()
         onStopOrDispose { moodVm.stopSync() }
+    }
+    LifecycleStartEffect(placeVm) {
+        placeVm.startSync()
+        onStopOrDispose { placeVm.stopSync() }
     }
     var screenName by rememberSaveable { mutableStateOf(Screen.HOME.name) }
     val screen = Screen.valueOf(screenName)
@@ -116,6 +129,15 @@ fun CoupleApp(
                     onShare = moodVm::share,
                     onClose = { go(Screen.HOME) },
                 )
+                Screen.PLACE -> PlaceScreen(
+                    state = placeState,
+                    myName = firstName,
+                    partnerName = session.partnerName,
+                    onShare = placeVm::share,
+                    onPermissionDenied = placeVm::permissionDenied,
+                    onStop = placeVm::stopSharing,
+                    onClose = { go(Screen.HOME) },
+                )
                 Screen.MEMORIES -> MemoriesScreen(
                     memories = state.memories,
                     partnerName = session.partnerName,
@@ -153,12 +175,22 @@ fun CoupleApp(
                             },
                         )
                     },
+                    placeCard = {
+                        PlaceCard(
+                            state = placeState,
+                            partnerName = session.partnerName,
+                            onOpen = {
+                                placeVm.clearError()
+                                go(Screen.PLACE)
+                            },
+                        )
+                    },
                 )
             }
         }
 
         // Hearts float up after each successful send.
-        HeartBurst(trigger = state.sentCount + moodState.sharedCount)
+        HeartBurst(trigger = state.sentCount + moodState.sharedCount + placeState.sharedCount)
 
         // Drawn last, so it sits on top of every screen (and gets Back first).
         val viewer = state.viewer

@@ -97,6 +97,8 @@ fun HomeScreen(
     onSignOut: () -> Unit,
     /** The shared mood pad, drawn below her photos. */
     moodCard: @Composable () -> Unit = {},
+    /** Where you both are; opens the map. */
+    placeCard: @Composable () -> Unit = {},
 ) {
     val colors = MaterialTheme.colorScheme
 
@@ -161,6 +163,8 @@ fun HomeScreen(
             }
 
             moodCard()
+
+            placeCard()
 
             // What I sent today
             SectionTitle("You sent today")

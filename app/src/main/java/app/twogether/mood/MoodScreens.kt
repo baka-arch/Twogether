@@ -54,11 +54,11 @@ import kotlinx.coroutines.delay
 /** After this long, her dot fades: it may not be how she feels any more. */
 private const val STALE_AFTER_MS = 12 * 60 * 60 * 1000L
 
-private fun initialOf(name: String?) = name?.trim()?.firstOrNull()?.uppercase() ?: "♥\uFE0E"
+internal fun initialOf(name: String?) = name?.trim()?.firstOrNull()?.uppercase() ?: "♥\uFE0E"
 
 /** A clock for "2h ago" that ticks every minute. */
 @Composable
-private fun rememberNow(): Long {
+internal fun rememberNow(): Long {
     var now by remember { mutableLongStateOf(System.currentTimeMillis()) }
     LaunchedEffect(Unit) {
         while (true) {
@@ -69,7 +69,7 @@ private fun rememberNow(): Long {
     return now
 }
 
-private fun ago(thenMillis: Long, now: Long): String {
+internal fun ago(thenMillis: Long, now: Long): String {
     val minutes = ((now - thenMillis) / 60_000).coerceAtLeast(0)
     return when {
         minutes < 1 -> "just now"

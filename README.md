@@ -39,6 +39,9 @@ computer with Android Studio. No coding is needed.
 - **Moods:** a shared pad (left↔right = how pleasant, down↔up = energy) with
   both of your dots, a "what would help" choice (a call, a hug, some space…)
   and a short note.
+- **Locations:** tap to share where you are right now, and see both of you on a
+  map with the distance between you. It's sent once per tap, never tracked in
+  the background, replaced by your next share, and hidden after 24 hours.
 - **Pairing:** a 6-digit code, then a 40-digit safety code you compare in
   person or on a call.
 - **Laptop widget (optional):** the same photo on your Linux desktop. See
@@ -53,7 +56,7 @@ computer with Android Studio. No coding is needed.
  camera / photo picker              Auth ....... Google sign-in; the rules
    → resize 1080px, JPEG ~80%                    allow only our two accounts
    → encrypt to B's key (Tink HPKE) Firestore .. pairs, public keys, one doc
-   → sign with A's key (Ed25519)                 per photo/mood (ENCRYPTED)
+   → sign with A's key (Ed25519)                 per photo/mood/place (ENCRYPTED)
    → write the doc ───────────────►
    → push "new photo" ────────────► FCM ........ an empty ping ─────────────►  → fetch, verify, decrypt
      (push-only service account)                                               → save in private storage
@@ -74,7 +77,7 @@ computer with Android Studio. No coding is needed.
   `laptops/{random id}`. There's one such document per linked laptop. The next
   photo replaces it, the first sync after midnight empties it, and unlinking
   deletes it.
-- **Unpairing** deletes everything in the pair from Firebase (photos, moods, push
+- **Unpairing** deletes everything in the pair from Firebase (photos, moods, locations, push
   addresses) and everything on both phones. Each phone also remembers which
   pairing (code) it belongs to, so a phone that was closed during an unpair
   still wipes itself when it next sees a new pairing.
@@ -91,6 +94,7 @@ project, including you as the project owner.
   Keystore, and never leaves it.
 - **Your moods.** The point on the pad, the "what would help" choices and the
   note are encrypted the same way.
+- **Your locations.** Encrypted the same way, and always the same size.
 - **Anything in a push.** Pushes carry only `{"type":"new_photo"}`: no image, no
   text, no names.
 - **Fakes.** It can't sneak in a photo or mood that looks like it came from your
@@ -109,6 +113,15 @@ project, including you as the project owner.
 - If you link a laptop: that you did, when its copy changes, and the copy's rough
   size, but not the photo or the key. The laptop doesn't sign in, so anyone who
   knew the copy's random 32-character id could download it, still locked.
+
+- **When** each of you last shared a location, or stopped, but not where.
+
+**The map server can see:** the map comes from [OpenFreeMap](https://openfreemap.org)
+(free, no account), a separate service from Firebase. Opening the map downloads
+the area around your pins, so that server can tell roughly which area this phone
+is looking at. It is never sent the pins, your names or your accounts. Nothing is
+downloaded until you open the map with a location on it. "Open in Maps" hands
+your partner's location to the maps app you pick.
 
 **On the phones:** decrypted photos live only in the app's private, no-backup
 storage. Other apps can't read it, it isn't backed up to the cloud, and the

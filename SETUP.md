@@ -153,6 +153,8 @@ turn on **Auto launch** (if your phone has it), and allow background activity.
 - **Send a photo:** take one or pick one, up to 8 a day each. The widget shows your partner's latest.
 - **Memories:** earlier days are kept on both phones.
 - **Moods:** put your dot on the pad and add a note. You see both dots.
+- **Locations:** open **Where you are** and tap **Share where I am now**. Your partner sees it
+  on a map the next time they open the app. **Stop sharing** removes it.
 - **Laptop widget** (Linux, optional): see [laptop/README.md](laptop/README.md).
 - **Unpair** (⋮ menu) deletes everything, on both phones and in Firebase. There's no undo. The
   other phone clears itself the next time Twogether is opened on it.
@@ -196,7 +198,7 @@ the app are one hour behind in summer. That's harmless.
    `keystore.properties` and `twogether-release.jks`.
 2. Publish the new `firestore.rules` with your two emails in it (step 5).
 3. Build the app and send it to your phones again (steps 7 and 8). It installs over the old one, and
-   photos and pairing are kept.
+   photos and pairing are kept. Update **both** phones: locations only work once each has version 1.6.
 
 ## If something goes wrong
 

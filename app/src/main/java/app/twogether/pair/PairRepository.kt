@@ -141,7 +141,9 @@ class PairRepository(private val db: FirebaseFirestore) {
             pair.collection("devices").get(Source.SERVER).await().documents + // push addresses too
             // Moods too. Best effort: with older rules this read is refused, and
             // that must never stop an unpair.
-            runCatching { pair.collection("moods").get(Source.SERVER).await().documents }.getOrDefault(emptyList())
+            runCatching { pair.collection("moods").get(Source.SERVER).await().documents }.getOrDefault(emptyList()) +
+            // Locations: same.
+            runCatching { pair.collection("locations").get(Source.SERVER).await().documents }.getOrDefault(emptyList())
         contents.chunked(400).forEach { chunk ->
             db.batch().apply { chunk.forEach { delete(it.reference) } }.commit().await()
         }

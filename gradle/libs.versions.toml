@@ -16,6 +16,7 @@ exifinterface = "1.4.2"
 tink = "1.24.0"
 zxing = "3.5.4"
 work = "2.12.0"
+maplibre = "13.8.1"
 
 [libraries]
 androidx-core-ktx = { group = "androidx.core", name = "core-ktx", version.ref = "coreKtx" }
@@ -47,6 +48,9 @@ androidx-exifinterface = { group = "androidx.exifinterface", name = "exifinterfa
 
 # Google Tink: audited crypto library (HPKE encryption + Ed25519 signatures)
 tink-android = { group = "com.google.crypto.tink", name = "tink-android", version.ref = "tink" }
+
+# The map (open source, no key). The OpenGL build, because it runs on every phone back to Android 8
+maplibre = { group = "org.maplibre.gl", name = "android-sdk-opengl", version.ref = "maplibre" }
 
 # Reads the laptop widget's QR code, on the phone itself
 zxing-core = { group = "com.google.zxing", name = "core", version.ref = "zxing" }

@@ -8,6 +8,7 @@ import app.twogether.crypto.PublicKeys
 import app.twogether.photo.PhotoCache
 import app.twogether.laptop.LaptopLink
 import app.twogether.mood.MoodStore
+import app.twogether.place.PlaceStore
 import app.twogether.widget.WidgetUpdater
 import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.firestore.FirebaseFirestore
@@ -231,11 +232,12 @@ class PairViewModel(app: Application) : AndroidViewModel(app) {
         if (pair != null) viewModelScope.launch { runCatching { repo.deletePair(pair.id) } }
     }
 
-    /** Forget everything this phone kept for the pairing: her keys, photos, moods. */
+    /** Forget everything this phone kept for the pairing: her keys, photos, moods, locations. */
     private fun wipeLocal() {
         store.clear(myUid)
         cache.clearAll()
         MoodStore.clearAll(getApplication())
+        PlaceStore.clearAll(getApplication())
         viewModelScope.launch { LaptopLink.unlink(getApplication()) }
         WidgetUpdater.refresh(getApplication())
     }

@@ -173,6 +173,25 @@ service cloud.firestore {
       allow delete: if allowed() && isMember(pairId) && (uid == me() || isClosing(pairId));
     }
 
+    // ── Locations: pairs/{pairId}/locations/{uid} ──────────────────────────
+    // The last place each person chose to share, overwritten each time (no
+    // history). End-to-end encrypted like moods. You can only write and delete
+    // your own; deleting it is how "Stop sharing" works.
+    match /pairs/{pairId}/locations/{uid} {
+      allow read: if allowed() && isMember(pairId);
+
+      allow create, update: if allowed() && isMember(pairId) && !isClosing(pairId)
+        && uid == me()
+        && request.resource.data.keys().hasOnly(['ciphertext', 'signature', 'updatedAt'])
+        && request.resource.data.ciphertext is bytes
+        && request.resource.data.ciphertext.size() < 1024
+        && request.resource.data.signature is bytes
+        && request.resource.data.signature.size() < 200
+        && request.resource.data.updatedAt == request.time;
+
+      allow delete: if allowed() && isMember(pairId) && (uid == me() || isClosing(pairId));
+    }
+
     // ── Push addresses: pairs/{pairId}/devices/{uid} ───────────────────────
     // Each phone's FCM token, so the other phone can send the "new photo"
     // ping. Only the two of you can read them; each can only set their own.
