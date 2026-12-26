@@ -13,6 +13,7 @@ import androidx.work.PeriodicWorkRequestBuilder
 import androidx.work.WorkManager
 import androidx.work.WorkerParameters
 import app.twogether.crypto.DeviceKeys
+import app.twogether.laptop.LaptopLink
 import app.twogether.pair.PairSession
 import app.twogether.pair.PairStore
 import app.twogether.photo.PhotoCache
@@ -28,7 +29,7 @@ import java.util.concurrent.TimeUnit
  * Background sync, even with the app closed:
  *  - downloads + decrypts any new photos from her into the private cache,
  *  - deletes earlier days' photos from Firebase once saved (cleanup),
- *  - redraws the widget.
+ *  - redraws the widget, and updates the linked laptop's copy.
  *
  * Runs about every 15 minutes (Android's minimum; it may stretch this when the
  * phone is idle to save battery). Phase 7 also runs it right away when a push
@@ -70,6 +71,7 @@ class SyncWorker(context: Context, params: WorkerParameters) : CoroutineWorker(c
             val repo = PhotoRepository(FirebaseFirestore.getInstance(), keys.crypto, session, PhotoCache(app))
             repo.syncToday(onSaved = { WidgetUpdater.refreshNow(app) })
             WidgetUpdater.refreshNow(app)
+            LaptopLink.sync(app)
             if (!todayOnly) repo.syncEarlierDays()
         }
 

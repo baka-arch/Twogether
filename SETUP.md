@@ -153,6 +153,7 @@ turn on **Auto launch** (if your phone has it), and allow background activity.
 - **Send a photo:** take one or pick one, up to 8 a day each. The widget shows your partner's latest.
 - **Memories:** earlier days are kept on both phones.
 - **Moods:** put your dot on the pad and add a note. You see both dots.
+- **Laptop widget** (Linux, optional): see [laptop/README.md](laptop/README.md).
 - **Unpair** (⋮ menu) deletes everything, on both phones and in Firebase. There's no undo. The
   other phone clears itself the next time Twogether is opened on it.
 
@@ -188,6 +189,14 @@ step 7, or redo them afterwards.
 
 The two must match, or photos won't send for part of the day. With daylight saving, times in
 the app are one hour behind in summer. That's harmless.
+
+## Updating from an older version
+
+1. Get the new code, keeping your own `google-services.json`, `fcm-sender.json`,
+   `keystore.properties` and `twogether-release.jks`.
+2. Publish the new `firestore.rules` with your two emails in it (step 5).
+3. Build the app and send it to your phones again (steps 7 and 8). It installs over the old one, and
+   photos and pairing are kept.
 
 ## If something goes wrong
 

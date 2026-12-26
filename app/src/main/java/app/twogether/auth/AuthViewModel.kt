@@ -37,6 +37,8 @@ class AuthViewModel(app: Application) : AndroidViewModel(app) {
         app.twogether.photo.PhotoCache(getApplication()).clearAll()
         app.twogether.mood.MoodStore.clearAll(getApplication())
         app.twogether.widget.WidgetUpdater.refresh(getApplication())
+        // Before signing out: deleting the laptop's copy needs the account.
+        app.twogether.laptop.LaptopLink.unlink(getApplication())
         repo.signOut()
     }
 }

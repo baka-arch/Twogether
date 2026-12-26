@@ -14,6 +14,7 @@ coroutines = "1.10.2"
 camerax = "1.7.0"
 exifinterface = "1.4.2"
 tink = "1.24.0"
+zxing = "3.5.4"
 work = "2.12.0"
 
 [libraries]
@@ -46,6 +47,9 @@ androidx-exifinterface = { group = "androidx.exifinterface", name = "exifinterfa
 
 # Google Tink: audited crypto library (HPKE encryption + Ed25519 signatures)
 tink-android = { group = "com.google.crypto.tink", name = "tink-android", version.ref = "tink" }
+
+# Reads the laptop widget's QR code, on the phone itself
+zxing-core = { group = "com.google.zxing", name = "core", version.ref = "zxing" }
 
 junit = { group = "junit", name = "junit", version = "4.13.2" }
 

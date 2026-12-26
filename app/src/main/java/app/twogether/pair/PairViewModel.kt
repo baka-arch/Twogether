@@ -6,6 +6,7 @@ import androidx.lifecycle.viewModelScope
 import app.twogether.crypto.DeviceKeys
 import app.twogether.crypto.PublicKeys
 import app.twogether.photo.PhotoCache
+import app.twogether.laptop.LaptopLink
 import app.twogether.mood.MoodStore
 import app.twogether.widget.WidgetUpdater
 import com.google.firebase.auth.FirebaseAuth
@@ -235,6 +236,7 @@ class PairViewModel(app: Application) : AndroidViewModel(app) {
         store.clear(myUid)
         cache.clearAll()
         MoodStore.clearAll(getApplication())
+        viewModelScope.launch { LaptopLink.unlink(getApplication()) }
         WidgetUpdater.refresh(getApplication())
     }
 

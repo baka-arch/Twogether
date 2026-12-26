@@ -17,6 +17,10 @@ object Day {
     /** Today's key, like "20261221". Used in photo IDs and to find today's photos. */
     fun today(): String = LocalDate.now(zone).format(DateTimeFormatter.BASIC_ISO_DATE)
 
+    /** When today ends (the next midnight), in milliseconds. */
+    fun endOfToday(): Long =
+        LocalDate.now(zone).plusDays(1).atStartOfDay(zone).toInstant().toEpochMilli()
+
     /** The [count] days before today, newest first. */
     fun previous(count: Int): List<String> = (1L..count).map {
         LocalDate.now(zone).minusDays(it).format(DateTimeFormatter.BASIC_ISO_DATE)
