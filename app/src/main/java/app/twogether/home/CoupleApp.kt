@@ -24,6 +24,8 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.lifecycle.compose.LifecycleStartEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
+import app.twogether.laptop.LaptopLink
+import app.twogether.laptop.LaptopScreen
 import app.twogether.pair.PairSession
 import app.twogether.mood.MoodCard
 import app.twogether.mood.MoodScreen
@@ -31,7 +33,7 @@ import app.twogether.mood.MoodViewModel
 import app.twogether.send.SendScreen
 import app.twogether.ui.components.HeartBurst
 
-private enum class Screen { HOME, SEND, MEMORIES, MOOD }
+private enum class Screen { HOME, SEND, MEMORIES, MOOD, LAPTOP }
 
 /** The paired app: home, send, memories, and the full-screen viewer on top. */
 @Composable
@@ -53,6 +55,7 @@ fun CoupleApp(
     val moodVm: MoodViewModel = viewModel(key = "mood-$sessionKey-${session.hashCode()}") {
         MoodViewModel(app, session)
     }
+    val laptopLinked by LaptopLink.linked(app).collectAsStateWithLifecycle()
     val moodState by moodVm.state.collectAsStateWithLifecycle()
 
     // Listen for her photos and mood only while the app is on screen. In the
@@ -119,6 +122,10 @@ fun CoupleApp(
                     onOpen = vm::openViewer,
                     onClose = { go(Screen.HOME) },
                 )
+                Screen.LAPTOP -> LaptopScreen(
+                    partnerName = session.partnerName,
+                    onClose = { go(Screen.HOME) },
+                )
                 Screen.HOME -> HomeScreen(
                     state = state,
                     firstName = firstName,
@@ -130,6 +137,8 @@ fun CoupleApp(
                     },
                     onOpenPhoto = vm::openViewer,
                     onOpenMemories = { go(Screen.MEMORIES) },
+                    laptopLinked = laptopLinked,
+                    onOpenLaptop = { go(Screen.LAPTOP) },
                     onClearMessage = vm::clearMessage,
                     onUnpair = onUnpair,
                     onSignOut = onSignOut,

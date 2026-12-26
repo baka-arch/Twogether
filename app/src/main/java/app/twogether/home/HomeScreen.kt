@@ -90,6 +90,8 @@ fun HomeScreen(
     onSend: () -> Unit,
     onOpenPhoto: (List<ShownPhoto>, Int) -> Unit,
     onOpenMemories: () -> Unit,
+    laptopLinked: Boolean,
+    onOpenLaptop: () -> Unit,
     onClearMessage: () -> Unit,
     onUnpair: () -> Unit,
     onSignOut: () -> Unit,
@@ -130,7 +132,7 @@ fun HomeScreen(
                         color = colors.onSurfaceVariant,
                     )
                 }
-                AccountMenu(safetyCode, partnerName, onUnpair, onSignOut)
+                AccountMenu(safetyCode, partnerName, onOpenLaptop, onUnpair, onSignOut)
             }
 
             // Partner's photos today
@@ -188,7 +190,9 @@ fun HomeScreen(
 
             Text(
                 when (state.keystoreProtected) {
-                    true -> "🔒 End-to-end encrypted · only your two phones can see these"
+                    true ->
+                        "🔒 End-to-end encrypted · only your two phones" +
+                            (if (laptopLinked) " and your laptop" else "") + " can see these"
                     false -> "⚠ Encryption key is NOT protected by Android Keystore on this phone"
                     null -> "Setting up encryption keys…"
                 },
@@ -431,11 +435,12 @@ private fun ThemeDialog(onDismiss: () -> Unit) {
     )
 }
 
-/** "⋮" menu: theme, safety code, unpair, sign out. */
+/** "⋮" menu: theme, laptop widget, safety code, unpair, sign out. */
 @Composable
 private fun AccountMenu(
     safetyCode: String,
     partnerName: String,
+    onOpenLaptop: () -> Unit,
     onUnpair: () -> Unit,
     onSignOut: () -> Unit,
 ) {
@@ -448,6 +453,7 @@ private fun AccountMenu(
         }
         DropdownMenu(expanded = open, onDismissRequest = { open = false }) {
             DropdownMenuItem(text = { Text("Theme") }, onClick = { open = false; dialog = "theme" })
+            DropdownMenuItem(text = { Text("Laptop widget") }, onClick = { open = false; onOpenLaptop() })
             DropdownMenuItem(text = { Text("Safety code") }, onClick = { open = false; dialog = "safety" })
             DropdownMenuItem(text = { Text("Unpair") }, onClick = { open = false; dialog = "unpair" })
             DropdownMenuItem(text = { Text("Sign out") }, onClick = { open = false; dialog = "signout" })

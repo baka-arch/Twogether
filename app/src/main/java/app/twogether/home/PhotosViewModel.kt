@@ -10,6 +10,7 @@ import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
 import app.twogether.AppConfig
 import app.twogether.crypto.DeviceKeys
+import app.twogether.laptop.LaptopLink
 import app.twogether.pair.PairSession
 import app.twogether.photo.PhotoCache
 import app.twogether.photo.PhotoCompressor
@@ -185,7 +186,10 @@ class PhotosViewModel(
         val widgetChanged = incoming.map { it.id } != _state.value.incoming.map { it.id } || !_state.value.loaded
         _state.update { it.copy(incoming = incoming, sent = sent, memories = memories, loaded = true) }
         // Today's photos from her changed (new photo, or a new day): redraw the widget.
-        if (widgetChanged) WidgetUpdater.refresh(app)
+        if (widgetChanged) {
+            WidgetUpdater.refresh(app)
+            viewModelScope.launch { LaptopLink.sync(app) }
+        }
     }
 
     // ── Viewer ─────────────────────────────────────────────────────────────
