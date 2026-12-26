@@ -153,6 +153,8 @@ turn on **Auto launch** (if your phone has it), and allow background activity.
 - **Send a photo:** take one or pick one, up to 8 a day each. The widget shows your partner's latest.
 - **Memories:** earlier days are kept on both phones.
 - **Moods:** put your dot on the pad and add a note. You see both dots.
+- **Locations:** open **Where you are** and tap **Share where I am now**. Your partner sees it
+  on a map the next time they open the app. **Stop sharing** removes it.
 - **Unpair** (⋮ menu) deletes everything, on both phones and in Firebase. There's no undo. The
   other phone clears itself the next time Twogether is opened on it.
 
@@ -166,6 +168,12 @@ turn on **Auto launch** (if your phone has it), and allow background activity.
 - In Firebase Authentication, leave **Google** as the only sign-in method.
 
 ---
+
+## Updating from version 1.4 or older
+
+Version 1.5 adds locations, and Firebase refuses them until it has the new rules. Do step 5 again
+with the new `firestore.rules` (put your two emails back in), then build and send the app (steps 7
+and 8). Install it on **both** phones.
 
 ## Change the time zone
 

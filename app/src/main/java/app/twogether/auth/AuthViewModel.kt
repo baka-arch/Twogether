@@ -36,6 +36,7 @@ class AuthViewModel(app: Application) : AndroidViewModel(app) {
         // Decrypted photos never outlive the signed-in session.
         app.twogether.photo.PhotoCache(getApplication()).clearAll()
         app.twogether.mood.MoodStore.clearAll(getApplication())
+        app.twogether.place.PlaceStore.clearAll(getApplication())
         app.twogether.widget.WidgetUpdater.refresh(getApplication())
         repo.signOut()
     }
