@@ -45,8 +45,8 @@ android {
         minSdk = 26
         targetSdk = 36
         // For every update you share: versionCode + 1 (phones refuse a lower or equal one).
-        versionCode = 6
-        versionName = "1.5"
+        versionCode = 7
+        versionName = "1.6"
 
         // Base64 of the service account JSON ("" if missing: push is then off).
         buildConfigField("String", "FCM_SENDER_KEY", "\"$fcmSenderKey\"")
@@ -113,6 +113,7 @@ dependencies {
     implementation(libs.camerax.lifecycle)
     implementation(libs.camerax.view)
     implementation(libs.androidx.exifinterface)
+    implementation(libs.zxing.core)
 
     implementation(libs.tink.android)
     implementation(libs.androidx.work.runtime)

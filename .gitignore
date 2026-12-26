@@ -40,3 +40,6 @@ firestore-debug.log*
 ui-debug.log*
 functions/node_modules/
 functions/lib/
+
+# --- Laptop widget ---
+__pycache__/

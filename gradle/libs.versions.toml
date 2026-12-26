@@ -14,6 +14,7 @@ coroutines = "1.10.2"
 camerax = "1.7.0"
 exifinterface = "1.4.2"
 tink = "1.24.0"
+zxing = "3.5.4"
 work = "2.12.0"
 maplibre = "13.8.1"
 
@@ -50,6 +51,9 @@ tink-android = { group = "com.google.crypto.tink", name = "tink-android", versio
 
 # The map (open source, no key). The OpenGL build, because it runs on every phone back to Android 8
 maplibre = { group = "org.maplibre.gl", name = "android-sdk-opengl", version.ref = "maplibre" }
+
+# Reads the laptop widget's QR code, on the phone itself
+zxing-core = { group = "com.google.zxing", name = "core", version.ref = "zxing" }
 
 junit = { group = "junit", name = "junit", version = "4.13.2" }
 

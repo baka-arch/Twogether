@@ -6,6 +6,7 @@ import androidx.lifecycle.viewModelScope
 import app.twogether.crypto.DeviceKeys
 import app.twogether.crypto.PublicKeys
 import app.twogether.photo.PhotoCache
+import app.twogether.laptop.LaptopLink
 import app.twogether.mood.MoodStore
 import app.twogether.place.PlaceStore
 import app.twogether.widget.WidgetUpdater
@@ -237,6 +238,7 @@ class PairViewModel(app: Application) : AndroidViewModel(app) {
         cache.clearAll()
         MoodStore.clearAll(getApplication())
         PlaceStore.clearAll(getApplication())
+        viewModelScope.launch { LaptopLink.unlink(getApplication()) }
         WidgetUpdater.refresh(getApplication())
     }
 

@@ -44,6 +44,8 @@ computer with Android Studio. No coding is needed.
   the background, replaced by your next share, and hidden after 24 hours.
 - **Pairing:** a 6-digit code, then a 40-digit safety code you compare in
   person or on a call.
+- **Laptop widget (optional):** the same photo on your Linux desktop. See
+  [laptop/README.md](laptop/README.md).
 - Light, dark, or the phone's setting (⋮ → Theme).
 
 ## Architecture
@@ -69,6 +71,12 @@ computer with Android Studio. No coding is needed.
   may be deleted. A 9th photo has nowhere to go.
 - **Cleanup:** once the receiving phone has saved an earlier day's photo into
   Memories, it deletes it from Firebase. Firebase ends up holding only today.
+- **Laptop widget:** the laptop can't open photos sent to your phone. Instead the
+  phone, after saving a new photo, locks a copy with a key it shares only with the
+  laptop (AES-256-GCM; the key travels by QR code, screen to camera) and puts it at
+  `laptops/{random id}`. There's one such document per linked laptop. The next
+  photo replaces it, the first sync after midnight empties it, and unlinking
+  deletes it.
 - **Unpairing** deletes everything in the pair from Firebase (photos, moods, locations, push
   addresses) and everything on both phones. Each phone also remembers which
   pairing (code) it belongs to, so a phone that was closed during an unpair
@@ -102,6 +110,9 @@ project, including you as the project owner.
 - **When** each of you last updated your mood, but not what it is.
 - Each phone's push address (FCM token), and when pushes are sent.
 - Your public keys (they're meant to be public).
+- If you link a laptop: that you did, when its copy changes, and the copy's rough
+  size, but not the photo or the key. The laptop doesn't sign in, so anyone who
+  knew the copy's random 32-character id could download it, still locked.
 
 - **When** each of you last shared a location, or stopped, but not where.
 
@@ -117,6 +128,11 @@ storage. Other apps can't read it, it isn't backed up to the cloud, and the
 release build isn't debuggable over USB. Screenshots and screen recording are
 blocked inside the app, and it shows blank in the Recent apps view. There are
 no analytics, no crash reporting, and no logging of photo or mood content.
+
+**On a linked laptop:** the photo is kept in memory and never saved to disk, but it's
+on your desktop for anyone looking at the screen, and screenshots aren't blocked.
+The key is in a file only your user account can read. Your partner's app doesn't
+show that you linked a laptop, so ask them first.
 
 **The honest limits:** the push key is built into the app. Someone who got the
 APK could pull it out and send pushes, with any text they like, to a phone whose

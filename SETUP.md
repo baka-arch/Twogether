@@ -155,6 +155,7 @@ turn on **Auto launch** (if your phone has it), and allow background activity.
 - **Moods:** put your dot on the pad and add a note. You see both dots.
 - **Locations:** open **Where you are** and tap **Share where I am now**. Your partner sees it
   on a map the next time they open the app. **Stop sharing** removes it.
+- **Laptop widget** (Linux, optional): see [laptop/README.md](laptop/README.md).
 - **Unpair** (⋮ menu) deletes everything, on both phones and in Firebase. There's no undo. The
   other phone clears itself the next time Twogether is opened on it.
 
@@ -168,12 +169,6 @@ turn on **Auto launch** (if your phone has it), and allow background activity.
 - In Firebase Authentication, leave **Google** as the only sign-in method.
 
 ---
-
-## Updating from version 1.4 or older
-
-Version 1.5 adds locations, and Firebase refuses them until it has the new rules. Do step 5 again
-with the new `firestore.rules` (put your two emails back in), then build and send the app (steps 7
-and 8). Install it on **both** phones.
 
 ## Change the time zone
 
@@ -196,6 +191,14 @@ step 7, or redo them afterwards.
 
 The two must match, or photos won't send for part of the day. With daylight saving, times in
 the app are one hour behind in summer. That's harmless.
+
+## Updating from an older version
+
+1. Get the new code, keeping your own `google-services.json`, `fcm-sender.json`,
+   `keystore.properties` and `twogether-release.jks`.
+2. Publish the new `firestore.rules` with your two emails in it (step 5).
+3. Build the app and send it to your phones again (steps 7 and 8). It installs over the old one, and
+   photos and pairing are kept. Update **both** phones: locations only work once each has version 1.6.
 
 ## If something goes wrong
 

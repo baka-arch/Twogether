@@ -207,5 +207,28 @@ service cloud.firestore {
 
       allow delete: if allowed() && isMember(pairId) && (uid == me() || isClosing(pairId));
     }
+
+    // ── Laptop widget: laptops/{random id} ─────────────────────────────────
+    // One document per linked laptop, holding today's latest photo locked with
+    // a key that only that phone and laptop have. The laptop doesn't sign in, so
+    // anyone may read a document IF they know its id: 32 random hex characters
+    // that only ever appear in the laptop's QR code. Ids can't be listed, and
+    // what's inside is unreadable without the key. Only the phone that made
+    // it can change or delete it.
+    match /laptops/{laptopId} {
+      allow get: if true;
+      allow list: if false;
+
+      allow create, update: if allowed()
+        && laptopId.matches('^[0-9a-f]{32}$')
+        && (resource == null || resource.data.owner == me())
+        && request.resource.data.keys().hasOnly(['owner', 'ciphertext', 'updatedAt'])
+        && request.resource.data.owner == me()
+        && request.resource.data.ciphertext is bytes
+        && request.resource.data.ciphertext.size() < 1000000
+        && request.resource.data.updatedAt == request.time;
+
+      allow delete: if allowed() && (resource == null || resource.data.owner == me());
+    }
   }
 }
